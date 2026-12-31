@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Sistem Data Penting Murid — Kegunaan Guru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+  <!-- Bar Atas / Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+            Sistem Data Penting Murid
+          </h1>
+          <p class="text-xs text-slate-500">
+            Mod Privasi Aktif • Disimpan di peranti ini sahaja (tiada pelayan awam)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="btnToggleMask"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 active:scale-[0.99] sm:text-sm"
+          aria-pressed="true"
+        >
+          <svg id="iconMask" class="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+          </svg>
+          <span id="labelMask">Topeng Privasi: ON</span>
+        </button>
+
+        <button
+          id="btnLockScreen"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 active:scale-[0.99] sm:text-sm"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          Kunci Skrin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notis / Banner Privasi -->
+  <main class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
+    <div class="rounded-2xl border border-amber-200 bg-amber-50/90 p-4 text-sm text-amber-950">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-start gap-3">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <div>
+            <p class="font-semibold">Peringatan Keselamatan Data Murid (PDPA)</p>
+            <p class="text-xs text-amber-900/90 sm:text-sm">
+              Data disimpan secara setempat (<code class="rounded bg-amber-100 px-1 py-0.5 font-mono text-xs">localStorage</code>) di pelayar anda. Elakkan berkongsi tangkapan skrin ketika mod topeng dimatikan, dan padam rekod selepas selesai urusan.
+            </p>
+          </div>
+        </div>
+        <span id="recordCountBadge" class="inline-flex w-fit items-center rounded-full bg-amber-200/80 px-3 py-1 text-xs font-semibold text-amber-950">
+          0 Rekod Tersimpan
+        </span>
+      </div>
+    </div>
+
+    <!-- Mesej Status (ganti alert) -->
+    <div id="statusBanner" class="hidden rounded-2xl border px-4 py-3 text-sm font-medium" role="status" aria-live="polite"></div>
+
+    <!-- Navigasi Sistem (Tab) -->
+    <nav class="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs" aria-label="Navigasi Sistem">
+      <button type="button" data-tab="dashboard" class="sys-tab rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition sm:text-sm">
+        Papan Pemuka
+      </button>
+      <button type="button" data-tab="form" class="sys-tab rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 sm:text-sm">
+        Borang &amp; Akses Pantas
+      </button>
+      <button type="button" data-tab="directory" class="sys-tab rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 sm:text-sm">
+        Direktori Rekod
+      </button>
+      <button type="button" data-tab="monitoring" class="sys-tab rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 sm:text-sm">
+        Kokurikulum &amp; Amaran
+      </button>
+      <button type="button" data-tab="teacher" class="sys-tab rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 sm:text-sm">
+        Paparan Guru
+      </button>
+      <button type="button" data-tab="settings" class="sys-tab rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 sm:text-sm">
+        Sandaran &amp; Tetapan
+      </button>
+    </nav>
+
+    <!-- TAB 1: Papan Pemuka -->
+    <section id="tab-dashboard" class="sys-panel space-y-6">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Jumlah Murid</p>
+          <p id="kpiTotal" class="mt-2 text-3xl font-bold text-slate-900">0</p>
+          <p class="mt-1 text-xs text-slate-400">Rekod setempat aktif</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Penerima Bantuan</p>
+          <p id="kpiAid" class="mt-2 text-3xl font-bold text-emerald-700">0</p>
+          <p class="mt-1 text-xs text-slate-400">RMT / KWAMP / OKU / Lain</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Ada Catatan Amaran</p>
+          <p id="kpiWarning" class="mt-2 text-3xl font-bold text-amber-600">0</p>
+          <p class="mt-1 text-xs text-slate-400">Perlu pemantauan disiplin</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Catatan Kesihatan</p>
+          <p id="kpiMedical" class="mt-2 text-3xl font-bold text-sky-700">0</p>
+          <p class="mt-1 text-xs text-slate-400">Alahan / ubat / kronik</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <h2 class="text-sm font-bold text-slate-900">Ringkasan Mengikut Kelas</h2>
+          <div id="classBreakdown" class="mt-4 space-y-2.5 text-sm"></div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <h2 class="text-sm font-bold text-slate-900">Tindakan Pantas Guru</h2>
+          <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <button type="button" data-goto-tab="form" class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-left transition hover:bg-emerald-100">
+              <p class="text-sm font-bold text-emerald-950">+ Tambah / Buka Murid</p>
+              <p class="mt-1 text-xs text-emerald-800">Isi borang atau pilih nama murid.</p>
+            </button>
+            <button type="button" data-goto-tab="monitoring" class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-left transition hover:bg-amber-100">
+              <p class="text-sm font-bold text-amber-950">Semak Surat Amaran</p>
+              <p class="mt-1 text-xs text-amber-800">Lihat murid beramaran &amp; kokurikulum.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Borang & Senarai Sampingan -->
+    <section id="tab-form" class="sys-panel hidden">
+    <!-- Grid Utama: Borang + Senarai -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Borang Input Guru -->
+      <section class="lg:col-span-7">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+          <div class="mb-5 flex items-center justify-between border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900" id="formHeading">Tambah Rekod Murid</h2>
+              <p class="text-xs text-slate-500">Medan bertanda <span class="text-rose-600">*</span> wajib diisi.</p>
+            </div>
+            <button
+              id="btnResetForm"
+              type="button"
+              class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+            >
+              Kosongkan
+            </button>
+          </div>
+
+          <!-- Akses Pantas: Pilih Nama Murid Tersimpan -->
+          <div class="mb-5 rounded-xl border border-emerald-200/80 bg-emerald-50/60 p-3.5">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <label for="quickSelectStudent" class="text-xs font-bold uppercase tracking-wider text-emerald-900">
+                Akses Pantas Rekod Tersimpan
+              </label>
+              <span id="quickSelectHint" class="text-[11px] text-emerald-800/80">
+                Pilih nama untuk buka terus
+              </span>
+            </div>
+            <select
+              id="quickSelectStudent"
+              class="mt-2 w-full rounded-xl border border-emerald-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            >
+              <option value="">-- Pilih nama murid tersimpan --</option>
+            </select>
+          </div>
+
+          <form id="studentForm" class="space-y-5" novalidate>
+            <input type="hidden" id="recordId" value="" />
+
+            <!-- Identiti Asas -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label for="fullName" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  Nama Penuh Murid <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  id="fullName"
+                  name="fullName"
+                  type="text"
+                  required
+                  autocomplete="off"
+                  placeholder="Contoh: Aisyah Humairah binti Ahmad"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                />
+              </div>
+
+              <div>
+                <label for="icNumber" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  No. Kad Pengenalan / MyKid <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  id="icNumber"
+                  name="icNumber"
+                  type="text"
+                  required
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="Contoh: 150412-14-0522"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                />
+              </div>
+
+              <div>
+                <label for="className" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  Kelas / Tahun <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  id="className"
+                  name="className"
+                  type="text"
+                  required
+                  autocomplete="off"
+                  placeholder="Contoh: 5 Bestari"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                />
+              </div>
+            </div>
+
+            <!-- Maklumat Penjaga & Kecemasan -->
+            <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+              <h3 class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-700">
+                Hubungan Kecemasan &amp; Ibu Bapa / Penjaga
+              </h3>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="guardianName" class="mb-1.5 block text-xs font-medium text-slate-600">
+                    Nama Ibu Bapa / Penjaga <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    id="guardianName"
+                    name="guardianName"
+                    type="text"
+                    required
+                    autocomplete="off"
+                    placeholder="Contoh: Ahmad bin Razak / Fatimah binti Ali"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  />
+                </div>
+
+                <div>
+                  <label for="guardianPhone" class="mb-1.5 block text-xs font-medium text-slate-600">
+                    No. Telefon Penjaga Utama <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    id="guardianPhone"
+                    name="guardianPhone"
+                    type="tel"
+                    required
+                    autocomplete="off"
+                    placeholder="Contoh: 012-3456789"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  />
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label for="emergencyPhone" class="mb-1.5 block text-xs font-medium text-slate-600">
+                    No. Telefon Kecemasan (Alternatif) <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    id="emergencyPhone"
+                    name="emergencyPhone"
+                    type="tel"
+                    required
+                    autocomplete="off"
+                    placeholder="Contoh: 019-8765432 (Waris / Jiran / Pejabat)"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  />
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label for="homeAddress" class="mb-1.5 block text-xs font-medium text-slate-600">
+                    Alamat Rumah Semasa <span class="text-rose-600">*</span>
+                  </label>
+                  <textarea
+                    id="homeAddress"
+                    name="homeAddress"
+                    rows="2"
+                    required
+                    placeholder="No. rumah, jalan, taman/kampung, poskod, daerah & negeri..."
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Maklumat Kokurikulum -->
+            <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+              <h3 class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-700">
+                Maklumat Kokurikulum
+              </h3>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="sportsHouse" class="mb-1.5 block text-xs font-medium text-slate-600">
+                    Rumah Sukan
+                  </label>
+                  <input
+                    id="sportsHouse"
+                    name="sportsHouse"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Contoh: Merah / Laksamana"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  />
+                </div>
+
+                <div>
+                  <label for="sportsGame" class="mb-1.5 block text-xs font-medium text-slate-600">
+                    Sukan Permainan
+                  </label>
+                  <input
+                    id="sportsGame"
+                    name="sportsGame"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Contoh: Bola Jaring / Badminton"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  />
+                </div>
+
+                <div>
+                  <label for="clubSociety" class="mb-1.5 block text-xs font-medium text-slate-600">
+                    Kelab Persatuan
+                  </label>
+                  <input
+                    id="clubSociety"
+                    name="clubSociety"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Contoh: Persatuan Bahasa Melayu"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  />
+                </div>
+
+                <div>
+                  <label for="uniformBody" class="mb-1.5 block text-xs font-medium text-slate-600">
+                    Badan Beruniform
+                  </label>
+                  <input
+                    id="uniformBody"
+                    name="uniformBody"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Contoh: TKRS / PBSM / Pengakap"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Kesihatan, Bantuan & Sulit -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label for="aidStatus" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  Status Bantuan / Kebajikan
+                </label>
+                <select
+                  id="aidStatus"
+                  name="aidStatus"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                >
+                  <option value="Tiada">Tiada</option>
+                  <option value="RMT">RMT</option>
+                  <option value="KWAMP">KWAMP</option>
+                  <option value="OKU / MBK">OKU / MBK</option>
+                  <option value="Lain-lain">Lain-lain</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="medicalNotes" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  Alahan / Penyakit Kronik / Ubat Penting
+                </label>
+                <textarea
+                  id="medicalNotes"
+                  name="medicalNotes"
+                  rows="2"
+                  placeholder="Contoh: Asma ringan (inhaler dalam beg), alahan kacang..."
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                ></textarea>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="warningNotes" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  Catatan Surat Amaran (Disiplin / Ponteng)
+                </label>
+                <textarea
+                  id="warningNotes"
+                  name="warningNotes"
+                  rows="2"
+                  placeholder="Contoh: Amaran ke-1 (12/03/2026) - Lewat hadir; Amaran ke-2..."
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                ></textarea>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="confidentialNotes" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  Catatan Sulit Guru (Kaunseling / Kes Khas)
+                </label>
+                <textarea
+                  id="confidentialNotes"
+                  name="confidentialNotes"
+                  rows="2"
+                  placeholder="Maklumat dalaman yang tidak dipaparkan dalam ringkasan umum..."
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+              <button
+                type="submit"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.99] sm:w-auto"
+              >
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span id="submitBtnText">Simpan Rekod Murid</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Senarai Rekod Setempat & Eksport -->
+      <section class="lg:col-span-5">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Senarai Rekod Guru</h2>
+              <p class="text-xs text-slate-500">Cari, sunting, eksport atau padam data.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button
+                id="btnExportJson"
+                type="button"
+                class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+              >
+                JSON
+              </button>
+              <button
+                id="btnExportCsv"
+                type="button"
+                class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+              >
+                CSV
+              </button>
+              <button
+                id="btnClearAll"
+                type="button"
+                class="rounded-xl border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
+              >
+                Padam Semua
+              </button>
+            </div>
+          </div>
+
+          <!-- Carian -->
+          <div class="mb-4 space-y-2">
+            <label for="searchInput" class="sr-only">Cari murid</label>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Cari nama, kelas, atau bantuan..."
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            />
+            <select
+              id="filterClass"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-emerald-600 focus:outline-none"
+            >
+              <option value="">Semua Kelas</option>
+            </select>
+          </div>
+
+          <!-- Kontena Rekod -->
+          <div id="recordsList" class="space-y-3"></div>
+        </div>
+      </section>
+    </div>
+    </section>
+
+    <!-- TAB 3: Direktori Penuh -->
+    <section id="tab-directory" class="sys-panel hidden">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Direktori Rekod Murid</h2>
+            <p class="text-xs text-slate-500">Paparan jadual sistem (menghormati Topeng Privasi).</p>
+          </div>
+          <input
+            id="directorySearch"
+            type="search"
+            placeholder="Tapis nama, kelas, penjaga..."
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm sm:w-72"
+          />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
+            <thead class="bg-slate-50 font-semibold uppercase tracking-wider text-slate-600">
+              <tr>
+                <th class="px-3 py-3">Nama Murid</th>
+                <th class="px-3 py-3">Kelas</th>
+                <th class="px-3 py-3">No. KP</th>
+                <th class="px-3 py-3">Ibu Bapa / Penjaga</th>
+                <th class="px-3 py-3">Tel. Utama / Kecemasan</th>
+                <th class="px-3 py-3">Bantuan</th>
+                <th class="px-3 py-3">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="directoryTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Pemantauan Kokurikulum & Surat Amaran -->
+    <section id="tab-monitoring" class="sys-panel hidden">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <h2 class="text-base font-bold text-slate-900">Senarai Catatan Surat Amaran</h2>
+          <p class="text-xs text-slate-500">Murid yang mempunyai catatan amaran disiplin/ponteng.</p>
+          <div id="warningMonitorList" class="mt-4 space-y-3"></div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <h2 class="text-base font-bold text-slate-900">Ringkasan Kokurikulum Murid</h2>
+          <p class="text-xs text-slate-500">Rumah sukan, sukan permainan, kelab persatuan &amp; badan beruniform.</p>
+          <div id="cocurriculumMonitorList" class="mt-4 space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4B: Paparan Guru (Khas Guru Berpengesahan PIN) -->
+    <section id="tab-teacher" class="sys-panel hidden">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Paparan Profil Peribadi Guru</h2>
+            <p class="text-xs text-slate-500">
+              Pilih nama murid untuk memaparkan maklumat penuh. Data peribadi hanya dibuka selepas pengesahan PIN guru.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="teacherAuthBadge" class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
+              Status: Terkunci (PIN Diperlukan)
+            </span>
+            <button
+              id="btnTeacherLock"
+              type="button"
+              class="hidden rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+            >
+              Kunci Paparan Guru
+            </button>
+          </div>
+        </div>
+
+        <!-- Gerbang PIN Khusus Paparan Guru -->
+        <div id="teacherGate" class="rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
+          <h3 class="text-sm font-bold text-amber-950">Pengesahan Akses Guru</h3>
+          <p class="mt-1 text-xs text-amber-900">
+            Masukkan PIN guru (lalai: <span class="font-mono font-semibold">1234</span>; boleh ditukar di tab Sandaran &amp; Tetapan) untuk melihat data peribadi murid.
+          </p>
+          <form id="teacherAuthForm" class="mt-4 flex flex-wrap items-center gap-2.5">
+            <input
+              id="teacherPinInput"
+              type="password"
+              inputmode="numeric"
+              maxlength="8"
+              placeholder="Masukkan PIN guru"
+              class="w-48 rounded-xl border border-amber-300 bg-white px-3.5 py-2 text-center font-mono text-sm tracking-widest text-slate-900 focus:border-emerald-600 focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
+            >
+              Buka Paparan Guru
+            </button>
+          </form>
+          <p id="teacherPinError" class="mt-2 hidden text-xs font-medium text-rose-700">
+            PIN guru tidak sah. Sila cuba lagi.
+          </p>
+        </div>
+
+        <!-- Kandungan Paparan Guru (Selepas Sah PIN) -->
+        <div id="teacherContent" class="hidden space-y-5">
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="sm:col-span-2">
+              <label for="teacherStudentSelect" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                Pilih Nama Murid
+              </label>
+              <select
+                id="teacherStudentSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+              >
+                <option value="">-- Pilih nama murid --</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button
+                id="btnTeacherEditCurrent"
+                type="button"
+                disabled
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Sunting di Borang
+              </button>
+            </div>
+          </div>
+
+          <div id="teacherProfileCard" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 text-sm text-slate-500">
+            Pilih nama murid di atas untuk memaparkan maklumat peribadi lengkap.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Sandaran, Import & Tetapan PIN -->
+    <section id="tab-settings" class="sys-panel hidden">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+          <h2 class="text-base font-bold text-slate-900">Import Sandaran JSON</h2>
+          <p class="text-xs text-slate-500">Muat naik fail JSON yang dieksport sebelum ini untuk memulihkan rekod (digabung mengikut ID).</p>
+          <input id="importJsonFile" type="file" accept="application/json,.json" class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-xl file:border-0 file:bg-emerald-50 file:px-4 file:py-2 file:font-semibold file:text-emerald-700 hover:file:bg-emerald-100" />
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+          <h2 class="text-base font-bold text-slate-900">Tetapan PIN Kunci Skrin</h2>
+          <p class="text-xs text-slate-500">Tukar PIN sesi guru (4–8 digit) untuk mengunci skrin ketika meninggalkan meja.</p>
+          <form id="pinSettingsForm" class="flex flex-wrap gap-2">
+            <input id="newPinInput" type="password" inputmode="numeric" minlength="4" maxlength="8" placeholder="PIN baharu (cth: 4321)" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono" />
+            <button type="submit" class="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Simpan PIN</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Kunci Skrin (PIN Sementara) -->
+  <div
+    id="lockOverlay"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lockTitle"
+  >
+    <div class="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white shadow-2xl">
+      <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <h2 id="lockTitle" class="text-lg font-bold">Skrin Dikunci</h2>
+      <p class="mt-1 text-xs text-slate-400">
+        Masukkan kod PIN sesi guru (lalai: <span class="font-mono text-slate-200">1234</span>) untuk membuka semula paparan.
+      </p>
+      <form id="unlockForm" class="mt-4 space-y-3">
+        <input
+          id="pinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="8"
+          placeholder="Masukkan PIN"
+          class="w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-center font-mono text-base tracking-widest text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+        />
+        <p id="pinError" class="hidden text-xs text-rose-400">PIN tidak sah. Cuba lagi.</p>
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500"
+        >
+          Buka Kunci
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Aplikasi Borang Data Penting Murid (Kegunaan Guru)
+     * - Menyimpan data secara setempat dalam localStorage sahaja.
+     * - Menyediakan Mod Topeng Privasi (masking IC, telefon, catatan sulit).
+     * - Menyediakan Kunci Skrin berasaskan PIN sesi (lalai: 1234).
+     * - Menyokong eksport JSON dan CSV.
+     */
+    (function () {
+      const STORAGE_KEY = 'guru_borang_murid_v1';
+      const PIN_STORAGE_KEY = 'guru_sistem_pin_v1';
+      const DEFAULT_PIN = '1234';
+
+      let records = [];
+      let maskPrivacy = true;
+      let activeTab = 'dashboard';
+      let sessionPin = DEFAULT_PIN;
+      let teacherUnlocked = false;
+      let selectedTeacherStudentId = '';
+      let pendingDeleteId = null;
+      let pendingClearAll = false;
+
+      // Elemen DOM
+      const form = document.getElementById('studentForm');
+      const recordIdInput = document.getElementById('recordId');
+      const formHeading = document.getElementById('formHeading');
+      const submitBtnText = document.getElementById('submitBtnText');
+      const recordsList = document.getElementById('recordsList');
+      const recordCountBadge = document.getElementById('recordCountBadge');
+      const searchInput = document.getElementById('searchInput');
+      const statusBanner = document.getElementById('statusBanner');
+      const quickSelectStudent = document.getElementById('quickSelectStudent');
+      const quickSelectHint = document.getElementById('quickSelectHint');
+
+      const btnToggleMask = document.getElementById('btnToggleMask');
+      const labelMask = document.getElementById('labelMask');
+      const btnLockScreen = document.getElementById('btnLockScreen');
+      const lockOverlay = document.getElementById('lockOverlay');
+      const unlockForm = document.getElementById('unlockForm');
+      const pinInput = document.getElementById('pinInput');
+      const pinError = document.getElementById('pinError');
+      const filterClass = document.getElementById('filterClass');
+      const directorySearch = document.getElementById('directorySearch');
+      const directoryTableBody = document.getElementById('directoryTableBody');
+      const warningMonitorList = document.getElementById('warningMonitorList');
+      const cocurriculumMonitorList = document.getElementById('cocurriculumMonitorList');
+      const importJsonFile = document.getElementById('importJsonFile');
+      const pinSettingsForm = document.getElementById('pinSettingsForm');
+      const newPinInput = document.getElementById('newPinInput');
+      const teacherAuthBadge = document.getElementById('teacherAuthBadge');
+      const btnTeacherLock = document.getElementById('btnTeacherLock');
+      const teacherGate = document.getElementById('teacherGate');
+      const teacherContent = document.getElementById('teacherContent');
+      const teacherAuthForm = document.getElementById('teacherAuthForm');
+      const teacherPinInput = document.getElementById('teacherPinInput');
+      const teacherPinError = document.getElementById('teacherPinError');
+      const teacherStudentSelect = document.getElementById('teacherStudentSelect');
+      const btnTeacherEditCurrent = document.getElementById('btnTeacherEditCurrent');
+      const teacherProfileCard = document.getElementById('teacherProfileCard');
+
+      let statusTimer = null;
+
+      function showStatus(message, type = 'info') {
+        if (!statusBanner) return;
+        const styles = {
+          success: 'border-emerald-300 bg-emerald-50 text-emerald-900',
+          warning: 'border-amber-300 bg-amber-50 text-amber-950',
+          error: 'border-rose-300 bg-rose-50 text-rose-900',
+          info: 'border-slate-300 bg-slate-100 text-slate-900',
+        };
+        statusBanner.className = `rounded-2xl border px-4 py-3 text-sm font-medium ${styles[type] || styles.info}`;
+        statusBanner.textContent = message;
+        statusBanner.classList.remove('hidden');
+
+        if (statusTimer) clearTimeout(statusTimer);
+        statusTimer = setTimeout(() => {
+          hideStatus();
+        }, 5000);
+      }
+
+      function hideStatus() {
+        if (!statusBanner) return;
+        statusBanner.classList.add('hidden');
+        statusBanner.textContent = '';
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function maskIc(ic) {
+        const cleaned = String(ic || '').trim();
+        if (!cleaned) return '-';
+        if (!maskPrivacy) return cleaned;
+        const digits = cleaned.replace(/\D/g, '');
+        if (digits.length >= 4) {
+          return `XXXXXX-XX-${digits.slice(-4)}`;
+        }
+        return 'XXXXXX-XXXX';
+      }
+
+      function maskPhone(phone) {
+        const cleaned = String(phone || '').trim();
+        if (!cleaned || cleaned === '-') return '-';
+        if (!maskPrivacy) return cleaned;
+        const digits = cleaned.replace(/\D/g, '');
+        if (digits.length >= 4) {
+          return `01X-XXX${digits.slice(-4)}`;
+        }
+        return 'XXX-XXXX';
+      }
+
+      function maskAddress(address) {
+        const cleaned = String(address || '').trim();
+        if (!cleaned || cleaned === '-') return '-';
+        if (!maskPrivacy) return cleaned;
+        return 'Alamat disembunyikan (Topeng Privasi ON)';
+      }
+
+      function newId() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return `murid_${window.crypto.randomUUID()}`;
+        }
+        return `murid_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      }
+
+      function loadPin() {
+        try {
+          const savedPin = localStorage.getItem(PIN_STORAGE_KEY);
+          if (savedPin && /^\d{4,8}$/.test(savedPin)) {
+            sessionPin = savedPin;
+          }
+        } catch (_) {
+          sessionPin = DEFAULT_PIN;
+        }
+      }
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            records = [];
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          records = Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          records = [];
+          showStatus('Gagal membaca rekod tersimpan daripada pelayar.', 'warning');
+        }
+      }
+
+      function setActiveTab(tabName) {
+        activeTab = tabName;
+        if (tabName !== 'teacher' && teacherUnlocked) {
+          // Kekalkan sesi guru jika mahu, atau kunci automatik bila keluar dari Paparan Guru
+          teacherUnlocked = false;
+        }
+        document.querySelectorAll('.sys-tab').forEach((btn) => {
+          const isActive = btn.dataset.tab === tabName;
+          btn.className = isActive
+            ? 'sys-tab rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition sm:text-sm'
+            : 'sys-tab rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 sm:text-sm';
+        });
+        document.querySelectorAll('.sys-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+        });
+        if (tabName === 'teacher') {
+          renderTeacherView();
+        }
+      }
+
+      function saveRecords() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch (err) {
+          showStatus('Gagal menyimpan data ke localStorage (ruang mungkin penuh).', 'error');
+        }
+      }
+
+      function resetForm() {
+        form.reset();
+        recordIdInput.value = '';
+        formHeading.textContent = 'Tambah Rekod Murid';
+        submitBtnText.textContent = 'Simpan Rekod Murid';
+        if (quickSelectStudent) quickSelectStudent.value = '';
+      }
+
+      function loadRecordIntoForm(rec, scrollToTop = false) {
+        if (!rec) return;
+        recordIdInput.value = rec.id;
+        document.getElementById('fullName').value = rec.fullName || '';
+        document.getElementById('icNumber').value = rec.icNumber || '';
+        document.getElementById('className').value = rec.className || '';
+        document.getElementById('guardianName').value = rec.guardianName || '';
+        document.getElementById('guardianPhone').value = rec.guardianPhone || '';
+        document.getElementById('emergencyPhone').value = rec.emergencyPhone || '';
+        document.getElementById('homeAddress').value = rec.homeAddress || '';
+        document.getElementById('sportsHouse').value = rec.sportsHouse || '';
+        document.getElementById('sportsGame').value = rec.sportsGame || '';
+        document.getElementById('clubSociety').value = rec.clubSociety || '';
+        document.getElementById('uniformBody').value = rec.uniformBody || '';
+        document.getElementById('aidStatus').value = rec.aidStatus || 'Tiada';
+        document.getElementById('medicalNotes').value = rec.medicalNotes || '';
+        document.getElementById('warningNotes').value = rec.warningNotes || '';
+        document.getElementById('confidentialNotes').value = rec.confidentialNotes || '';
+        formHeading.textContent = 'Sunting Rekod Murid';
+        submitBtnText.textContent = 'Kemaskini Rekod';
+        pendingDeleteId = null;
+        if (quickSelectStudent) quickSelectStudent.value = rec.id;
+        if (scrollToTop) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function renderQuickSelect() {
+        if (!quickSelectStudent) return;
+        const currentId = recordIdInput.value;
+        const sorted = [...records].sort((a, b) =>
+          String(a.fullName || '').localeCompare(String(b.fullName || ''), 'ms')
+        );
+
+        quickSelectStudent.innerHTML =
+          `<option value="">-- Pilih nama murid tersimpan (${sorted.length}) --</option>` +
+          sorted
+            .map(
+              (r) =>
+                `<option value="${escapeHtml(r.id)}">${escapeHtml(r.fullName)} (${escapeHtml(r.className || 'Tiada Kelas')})</option>`
+            )
+            .join('');
+
+        quickSelectStudent.value = currentId && records.some((r) => r.id === currentId) ? currentId : '';
+        quickSelectHint.textContent =
+          sorted.length === 0 ? 'Tiada rekod tersimpan lagi' : 'Pilih nama untuk buka terus';
+      }
+
+      function renderRecords() {
+        renderQuickSelect();
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const selectedClass = filterClass ? filterClass.value : '';
+        recordCountBadge.textContent = `${records.length} Rekod Tersimpan`;
+
+        if (filterClass) {
+          const classes = [...new Set(records.map((r) => r.className).filter(Boolean))].sort((a, b) =>
+            a.localeCompare(b, 'ms')
+          );
+          filterClass.innerHTML =
+            '<option value="">Semua Kelas</option>' +
+            classes.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+          filterClass.value = classes.includes(selectedClass) ? selectedClass : '';
+        }
+
+        const filtered = records.filter((r) => {
+          if (filterClass && filterClass.value && r.className !== filterClass.value) return false;
+          if (!q) return true;
+          return (
+            (r.fullName || '').toLowerCase().includes(q) ||
+            (r.className || '').toLowerCase().includes(q) ||
+            (r.guardianName || '').toLowerCase().includes(q) ||
+            (r.aidStatus || '').toLowerCase().includes(q)
+          );
+        });
+
+        if (filtered.length === 0) {
+          recordsList.innerHTML = `
+            <div class="rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">
+              ${records.length === 0 ? 'Belum ada rekod murid disimpan.' : 'Tiada rekod sepadan dengan carian.'}
+            </div>
+          `;
+          return;
+        }
+
+        recordsList.innerHTML = filtered
+          .map((r) => {
+            const isConfirmingDelete = pendingDeleteId === r.id;
+            return `
+              <article class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 transition hover:border-slate-300">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-900">${escapeHtml(r.fullName)}</h3>
+                    <p class="text-xs text-slate-500">
+                      Kelas: <span class="font-semibold text-slate-700">${escapeHtml(r.className)}</span>
+                      • Bantuan: <span class="font-semibold text-slate-700">${escapeHtml(r.aidStatus)}</span>
+                    </p>
+                  </div>
+                  <div class="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-action="edit"
+                      data-id="${escapeHtml(r.id)}"
+                      class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                    >
+                      Sunting
+                    </button>
+                    <button
+                      type="button"
+                      data-action="delete"
+                      data-id="${escapeHtml(r.id)}"
+                      class="rounded-lg border ${isConfirmingDelete ? 'border-rose-600 bg-rose-600 text-white' : 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100'} px-2.5 py-1 text-xs font-semibold"
+                    >
+                      ${isConfirmingDelete ? 'Pasti?' : 'Padam'}
+                    </button>
+                  </div>
+                </div>
+
+                <dl class="mt-3 grid grid-cols-1 gap-1.5 border-t border-slate-200/70 pt-2.5 text-xs sm:grid-cols-2">
+                  <div>
+                    <dt class="text-slate-400">No. KP / MyKid</dt>
+                    <dd class="font-mono font-medium text-slate-800">${escapeHtml(maskIc(r.icNumber))}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-slate-400">Ibu Bapa / Penjaga (${escapeHtml(r.guardianName)})</dt>
+                    <dd class="font-mono font-medium text-slate-800">${escapeHtml(maskPhone(r.guardianPhone))}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-slate-400">Telefon Kecemasan</dt>
+                    <dd class="font-mono font-medium text-slate-800">${escapeHtml(maskPhone(r.emergencyPhone || '-'))}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-slate-400">Kokurikulum</dt>
+                    <dd class="text-slate-700">
+                      ${escapeHtml(
+                        [r.sportsHouse, r.sportsGame, r.clubSociety, r.uniformBody]
+                          .filter(Boolean)
+                          .join(' • ') || '-'
+                      )}
+                    </dd>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <dt class="text-slate-400">Alamat Rumah Semasa</dt>
+                    <dd class="${maskPrivacy ? 'italic text-slate-600' : 'text-slate-700'}">${escapeHtml(maskAddress(r.homeAddress || '-'))}</dd>
+                  </div>
+                  ${
+                    r.medicalNotes
+                      ? `<div class="sm:col-span-2">
+                          <dt class="text-slate-400">Kesihatan / Alahan</dt>
+                          <dd class="text-slate-700">${escapeHtml(r.medicalNotes)}</dd>
+                        </div>`
+                      : ''
+                  }
+                  ${
+                    r.warningNotes
+                      ? `<div class="sm:col-span-2">
+                          <dt class="text-slate-400">Catatan Surat Amaran</dt>
+                          <dd class="font-medium text-amber-800">${maskPrivacy ? '•••••••• (Aktifkan Topeng OFF untuk lihat)' : escapeHtml(r.warningNotes)}</dd>
+                        </div>`
+                      : ''
+                  }
+                  ${
+                    r.confidentialNotes
+                      ? `<div class="sm:col-span-2">
+                          <dt class="text-slate-400">Catatan Sulit</dt>
+                          <dd class="italic text-slate-700">${maskPrivacy ? '•••••••• (Aktifkan Topeng OFF untuk lihat)' : escapeHtml(r.confidentialNotes)}</dd>
+                        </div>`
+                      : ''
+                  }
+                </dl>
+              </article>
+            `;
+          })
+          .join('');
+
+        renderDashboard();
+        renderDirectory();
+        renderMonitoring();
+        renderTeacherView();
+      }
+
+      /**
+       * Memaparkan gerbang PIN atau profil penuh murid khas untuk guru.
+       */
+      function renderTeacherView() {
+        if (!teacherGate || !teacherContent || !teacherAuthBadge) return;
+
+        if (!teacherUnlocked) {
+          teacherGate.classList.remove('hidden');
+          teacherContent.classList.add('hidden');
+          if (btnTeacherLock) btnTeacherLock.classList.add('hidden');
+          teacherAuthBadge.textContent = 'Status: Terkunci (PIN Diperlukan)';
+          teacherAuthBadge.className = 'rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900';
+          return;
+        }
+
+        teacherGate.classList.add('hidden');
+        teacherContent.classList.remove('hidden');
+        if (btnTeacherLock) btnTeacherLock.classList.remove('hidden');
+        teacherAuthBadge.textContent = 'Status: Sah Guru (Akses Aktif)';
+        teacherAuthBadge.className = 'rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900';
+
+        const sorted = [...records].sort((a, b) =>
+          String(a.fullName || '').localeCompare(String(b.fullName || ''), 'ms')
+        );
+
+        if (teacherStudentSelect) {
+          if (!selectedTeacherStudentId || !records.some((r) => r.id === selectedTeacherStudentId)) {
+            selectedTeacherStudentId = sorted[0] ? sorted[0].id : '';
+          }
+          teacherStudentSelect.innerHTML =
+            `<option value="">-- Pilih nama murid (${sorted.length}) --</option>` +
+            sorted
+              .map(
+                (r) =>
+                  `<option value="${escapeHtml(r.id)}">${escapeHtml(r.fullName)} (${escapeHtml(r.className || 'Tiada Kelas')})</option>`
+              )
+              .join('');
+          teacherStudentSelect.value = selectedTeacherStudentId;
+        }
+
+        const rec = records.find((r) => r.id === selectedTeacherStudentId);
+        if (!rec) {
+          if (btnTeacherEditCurrent) btnTeacherEditCurrent.disabled = true;
+          teacherProfileCard.innerHTML =
+            '<p class="text-center text-sm text-slate-500">Tiada rekod murid untuk dipaparkan. Sila tambah rekod di tab Borang &amp; Akses Pantas.</p>';
+          return;
+        }
+
+        if (btnTeacherEditCurrent) btnTeacherEditCurrent.disabled = false;
+
+        teacherProfileCard.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
+            <div>
+              <span class="inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                ${escapeHtml(rec.className || 'Tiada Kelas')}
+              </span>
+              <h3 class="mt-2 text-lg font-bold text-slate-900">${escapeHtml(rec.fullName)}</h3>
+              <p class="font-mono text-xs text-slate-600">No. KP / MyKid: ${escapeHtml(rec.icNumber || '-')}</p>
+            </div>
+            <span class="rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white">
+              Bantuan: ${escapeHtml(rec.aidStatus || 'Tiada')}
+            </span>
+          </div>
+
+          <dl class="mt-4 grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
+            <div class="rounded-xl bg-white p-3.5 border border-slate-200/80">
+              <dt class="font-semibold uppercase tracking-wide text-slate-400">Ibu Bapa / Penjaga</dt>
+              <dd class="mt-1 text-sm font-semibold text-slate-900">${escapeHtml(rec.guardianName || '-')}</dd>
+            </div>
+            <div class="rounded-xl bg-white p-3.5 border border-slate-200/80">
+              <dt class="font-semibold uppercase tracking-wide text-slate-400">No. Telefon Utama &amp; Kecemasan</dt>
+              <dd class="mt-1 font-mono text-sm font-semibold text-slate-900">
+                ${escapeHtml(rec.guardianPhone || '-')} / ${escapeHtml(rec.emergencyPhone || '-')}
+              </dd>
+            </div>
+            <div class="sm:col-span-2 rounded-xl bg-white p-3.5 border border-slate-200/80">
+              <dt class="font-semibold uppercase tracking-wide text-slate-400">Alamat Rumah Semasa</dt>
+              <dd class="mt-1 text-sm text-slate-800">${escapeHtml(rec.homeAddress || '-')}</dd>
+            </div>
+            <div class="sm:col-span-2 rounded-xl bg-white p-3.5 border border-slate-200/80">
+              <dt class="font-semibold uppercase tracking-wide text-slate-400">Kokurikulum</dt>
+              <dd class="mt-1 text-slate-800">
+                Rumah Sukan: <b>${escapeHtml(rec.sportsHouse || '-')}</b> •
+                Sukan Permainan: <b>${escapeHtml(rec.sportsGame || '-')}</b> •
+                Kelab Persatuan: <b>${escapeHtml(rec.clubSociety || '-')}</b> •
+                Badan Beruniform: <b>${escapeHtml(rec.uniformBody || '-')}</b>
+              </dd>
+            </div>
+            <div class="rounded-xl bg-sky-50/70 p-3.5 border border-sky-200/80">
+              <dt class="font-semibold uppercase tracking-wide text-sky-800">Kesihatan / Alahan</dt>
+              <dd class="mt-1 text-slate-900">${escapeHtml(rec.medicalNotes || 'Tiada catatan')}</dd>
+            </div>
+            <div class="rounded-xl bg-amber-50/80 p-3.5 border border-amber-200/80">
+              <dt class="font-semibold uppercase tracking-wide text-amber-900">Catatan Surat Amaran</dt>
+              <dd class="mt-1 text-amber-950">${escapeHtml(rec.warningNotes || 'Tiada catatan')}</dd>
+            </div>
+            <div class="sm:col-span-2 rounded-xl bg-rose-50/60 p-3.5 border border-rose-200/80">
+              <dt class="font-semibold uppercase tracking-wide text-rose-900">Catatan Sulit Guru</dt>
+              <dd class="mt-1 text-rose-950">${escapeHtml(rec.confidentialNotes || 'Tiada catatan sulit')}</dd>
+            </div>
+          </dl>
+        `;
+      }
+
+      function renderDashboard() {
+        const total = records.length;
+        const aidCount = records.filter((r) => r.aidStatus && r.aidStatus !== 'Tiada').length;
+        const warningCount = records.filter((r) => (r.warningNotes || '').trim().length > 0).length;
+        const medicalCount = records.filter((r) => (r.medicalNotes || '').trim().length > 0).length;
+
+        document.getElementById('kpiTotal').textContent = String(total);
+        document.getElementById('kpiAid').textContent = String(aidCount);
+        document.getElementById('kpiWarning').textContent = String(warningCount);
+        document.getElementById('kpiMedical').textContent = String(medicalCount);
+
+        const classMap = {};
+        records.forEach((r) => {
+          const key = r.className || 'Tiada Kelas';
+          classMap[key] = (classMap[key] || 0) + 1;
+        });
+
+        const container = document.getElementById('classBreakdown');
+        const entries = Object.entries(classMap).sort((a, b) => b[1] - a[1]);
+        if (entries.length === 0) {
+          container.innerHTML = '<p class="text-xs text-slate-400">Belum ada data kelas.</p>';
+          return;
+        }
+        container.innerHTML = entries
+          .map(
+            ([cls, count]) => `
+            <div class="flex items-center justify-between rounded-xl bg-slate-50 px-3.5 py-2.5">
+              <span class="font-medium text-slate-800">${escapeHtml(cls)}</span>
+              <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">${count} murid</span>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      function renderDirectory() {
+        if (!directoryTableBody) return;
+        const q = (directorySearch ? directorySearch.value : '').trim().toLowerCase();
+        const list = records.filter((r) => {
+          if (!q) return true;
+          return (
+            (r.fullName || '').toLowerCase().includes(q) ||
+            (r.className || '').toLowerCase().includes(q) ||
+            (r.guardianName || '').toLowerCase().includes(q)
+          );
+        });
+
+        if (list.length === 0) {
+          directoryTableBody.innerHTML =
+            '<tr><td colspan="7" class="px-3 py-6 text-center text-slate-400">Tiada rekod dipaparkan.</td></tr>';
+          return;
+        }
+
+        directoryTableBody.innerHTML = list
+          .map(
+            (r) => `
+            <tr class="hover:bg-slate-50">
+              <td class="px-3 py-3 font-semibold text-slate-900">${escapeHtml(r.fullName)}</td>
+              <td class="px-3 py-3 text-slate-700">${escapeHtml(r.className)}</td>
+              <td class="px-3 py-3 font-mono text-slate-700">${escapeHtml(maskIc(r.icNumber))}</td>
+              <td class="px-3 py-3 text-slate-700">${escapeHtml(r.guardianName)}</td>
+              <td class="px-3 py-3 font-mono text-slate-700">${escapeHtml(maskPhone(r.guardianPhone))} / ${escapeHtml(maskPhone(r.emergencyPhone || '-'))}</td>
+              <td class="px-3 py-3"><span class="rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-700">${escapeHtml(r.aidStatus)}</span></td>
+              <td class="px-3 py-3">
+                <button type="button" data-dir-edit="${escapeHtml(r.id)}" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100">Buka</button>
+              </td>
+            </tr>
+          `
+          )
+          .join('');
+      }
+
+      function renderMonitoring() {
+        if (warningMonitorList) {
+          const warnRecs = records.filter((r) => (r.warningNotes || '').trim().length > 0);
+          warningMonitorList.innerHTML =
+            warnRecs.length === 0
+              ? '<p class="rounded-xl border border-dashed border-slate-200 p-4 text-xs text-slate-400">Tiada rekod surat amaran.</p>'
+              : warnRecs
+                  .map(
+                    (r) => `
+                    <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-xs">
+                      <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-900">${escapeHtml(r.fullName)} (${escapeHtml(r.className)})</span>
+                        <button type="button" data-dir-edit="${escapeHtml(r.id)}" class="font-semibold text-amber-900 underline">Sunting</button>
+                      </div>
+                      <p class="mt-1.5 text-amber-950">${maskPrivacy ? '•••••••• (Aktifkan Topeng OFF untuk lihat)' : escapeHtml(r.warningNotes)}</p>
+                    </div>
+                  `
+                  )
+                  .join('');
+        }
+
+        if (cocurriculumMonitorList) {
+          cocurriculumMonitorList.innerHTML =
+            records.length === 0
+              ? '<p class="rounded-xl border border-dashed border-slate-200 p-4 text-xs text-slate-400">Belum ada rekod kokurikulum.</p>'
+              : records
+                  .map(
+                    (r) => `
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs">
+                      <p class="font-bold text-slate-900">${escapeHtml(r.fullName)} <span class="font-normal text-slate-500">(${escapeHtml(r.className)})</span></p>
+                      <p class="mt-1 text-slate-700">
+                        Rumah: <b>${escapeHtml(r.sportsHouse || '-')}</b> • Sukan: <b>${escapeHtml(r.sportsGame || '-')}</b> • Kelab: <b>${escapeHtml(r.clubSociety || '-')}</b> • Uniform: <b>${escapeHtml(r.uniformBody || '-')}</b>
+                      </p>
+                    </div>
+                  `
+                  )
+                  .join('');
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        hideStatus();
+
+        const fullName = document.getElementById('fullName').value.trim();
+        const icNumber = document.getElementById('icNumber').value.trim();
+        const className = document.getElementById('className').value.trim();
+        const guardianName = document.getElementById('guardianName').value.trim();
+        const guardianPhone = document.getElementById('guardianPhone').value.trim();
+        const emergencyPhone = document.getElementById('emergencyPhone').value.trim();
+        const homeAddress = document.getElementById('homeAddress').value.trim();
+        const sportsHouse = document.getElementById('sportsHouse').value.trim();
+        const sportsGame = document.getElementById('sportsGame').value.trim();
+        const clubSociety = document.getElementById('clubSociety').value.trim();
+        const uniformBody = document.getElementById('uniformBody').value.trim();
+        const aidStatus = document.getElementById('aidStatus').value;
+        const medicalNotes = document.getElementById('medicalNotes').value.trim();
+        const warningNotes = document.getElementById('warningNotes').value.trim();
+        const confidentialNotes = document.getElementById('confidentialNotes').value.trim();
+
+        if (!fullName || !icNumber || !className || !guardianName || !guardianPhone || !emergencyPhone || !homeAddress) {
+          showStatus('Sila lengkapkan semua medan wajib (*) sebelum menyimpan.', 'error');
+          return;
+        }
+
+        const existingId = recordIdInput.value;
+        if (existingId) {
+          const idx = records.findIndex((r) => r.id === existingId);
+          if (idx !== -1) {
+            records[idx] = {
+              ...records[idx],
+              fullName,
+              icNumber,
+              className,
+              guardianName,
+              guardianPhone,
+              emergencyPhone,
+              homeAddress,
+              sportsHouse,
+              sportsGame,
+              clubSociety,
+              uniformBody,
+              aidStatus,
+              medicalNotes,
+              warningNotes,
+              confidentialNotes,
+              updatedAt: new Date().toISOString(),
+            };
+            showStatus(`Rekod "${fullName}" berjaya dikemas kini.`, 'success');
+          }
+        } else {
+          const createdId = newId();
+          records.unshift({
+            id: createdId,
+            fullName,
+            icNumber,
+            className,
+            guardianName,
+            guardianPhone,
+            emergencyPhone,
+            homeAddress,
+            sportsHouse,
+            sportsGame,
+            clubSociety,
+            uniformBody,
+            aidStatus,
+            medicalNotes,
+            warningNotes,
+            confidentialNotes,
+            createdAt: new Date().toISOString(),
+          });
+          selectedTeacherStudentId = createdId;
+          showStatus(`Rekod "${fullName}" berjaya disimpan di peranti ini.`, 'success');
+        }
+
+        saveRecords();
+        resetForm();
+        renderRecords();
+      });
+
+      document.getElementById('btnResetForm').addEventListener('click', () => {
+        resetForm();
+        hideStatus();
+      });
+
+      searchInput.addEventListener('input', renderRecords);
+      if (filterClass) filterClass.addEventListener('change', renderRecords);
+      if (directorySearch) directorySearch.addEventListener('input', renderDirectory);
+
+      document.querySelectorAll('.sys-tab').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-goto-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.gotoTab));
+      });
+
+      document.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-dir-edit]');
+        if (!editBtn) return;
+        const rec = records.find((r) => r.id === editBtn.dataset.dirEdit);
+        if (!rec) return;
+        setActiveTab('form');
+        loadRecordIntoForm(rec, true);
+      });
+
+      if (teacherAuthForm) {
+        teacherAuthForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const enteredPin = (teacherPinInput.value || '').trim();
+          if (enteredPin === sessionPin) {
+            teacherUnlocked = true;
+            teacherPinInput.value = '';
+            teacherPinError.classList.add('hidden');
+            renderTeacherView();
+            showStatus('Akses Paparan Guru dibuka.', 'success');
+          } else {
+            teacherPinError.classList.remove('hidden');
+          }
+        });
+      }
+
+      if (btnTeacherLock) {
+        btnTeacherLock.addEventListener('click', () => {
+          teacherUnlocked = false;
+          renderTeacherView();
+          showStatus('Paparan Guru telah dikunci semula.', 'warning');
+        });
+      }
+
+      if (teacherStudentSelect) {
+        teacherStudentSelect.addEventListener('change', () => {
+          selectedTeacherStudentId = teacherStudentSelect.value;
+          renderTeacherView();
+        });
+      }
+
+      if (btnTeacherEditCurrent) {
+        btnTeacherEditCurrent.addEventListener('click', () => {
+          const rec = records.find((r) => r.id === selectedTeacherStudentId);
+          if (!rec) return;
+          setActiveTab('form');
+          loadRecordIntoForm(rec, true);
+        });
+      }
+
+      if (pinSettingsForm) {
+        pinSettingsForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const pin = (newPinInput.value || '').trim();
+          if (!/^\d{4,8}$/.test(pin)) {
+            showStatus('PIN mesti 4 hingga 8 digit nombor.', 'error');
+            return;
+          }
+          sessionPin = pin;
+          try {
+            localStorage.setItem(PIN_STORAGE_KEY, pin);
+          } catch (_) {}
+          newPinInput.value = '';
+          showStatus('PIN Kunci Skrin berjaya dikemas kini.', 'success');
+        });
+      }
+
+      if (quickSelectStudent) {
+        quickSelectStudent.addEventListener('change', () => {
+          const id = quickSelectStudent.value;
+          if (!id) {
+            resetForm();
+            hideStatus();
+            return;
+          }
+          const rec = records.find((r) => r.id === id);
+          if (rec) {
+            loadRecordIntoForm(rec, false);
+            showStatus(`Rekod "${rec.fullName}" dibuka untuk semakan/suntingan.`, 'success');
+          }
+        });
+      }
+
+      recordsList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === 'edit') {
+          const rec = records.find((r) => r.id === id);
+          if (!rec) return;
+          loadRecordIntoForm(rec, true);
+        }
+
+        if (action === 'delete') {
+          if (pendingDeleteId === id) {
+            records = records.filter((r) => r.id !== id);
+            pendingDeleteId = null;
+            saveRecords();
+            renderRecords();
+            showStatus('Rekod murid telah dipadam.', 'warning');
+          } else {
+            pendingDeleteId = id;
+            renderRecords();
+          }
+        }
+      });
+
+      btnToggleMask.addEventListener('click', () => {
+        maskPrivacy = !maskPrivacy;
+        btnToggleMask.setAttribute('aria-pressed', String(maskPrivacy));
+        labelMask.textContent = maskPrivacy ? 'Topeng Privasi: ON' : 'Topeng Privasi: OFF';
+        renderRecords();
+      });
+
+      btnLockScreen.addEventListener('click', () => {
+        pinInput.value = '';
+        pinError.classList.add('hidden');
+        lockOverlay.classList.remove('hidden');
+        lockOverlay.classList.add('flex');
+        pinInput.focus();
+      });
+
+      unlockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (pinInput.value.trim() === sessionPin) {
+          lockOverlay.classList.add('hidden');
+          lockOverlay.classList.remove('flex');
+          pinError.classList.add('hidden');
+        } else {
+          pinError.classList.remove('hidden');
+        }
+      });
+
+      function downloadFile(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        if (records.length === 0) {
+          showStatus('Tiada rekod untuk dieksport.', 'warning');
+          return;
+        }
+        downloadFile(JSON.stringify(records, null, 2), 'data-penting-murid.json', 'application/json');
+        showStatus('Fail JSON berjaya dimuat turun.', 'success');
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        if (records.length === 0) {
+          showStatus('Tiada rekod untuk dieksport.', 'warning');
+          return;
+        }
+        const headers = [
+          'Nama Penuh',
+          'No. KP / MyKid',
+          'Kelas',
+          'Penjaga',
+          'Telefon Penjaga Utama',
+          'Telefon Kecemasan',
+          'Alamat Rumah Semasa',
+          'Rumah Sukan',
+          'Sukan Permainan',
+          'Kelab Persatuan',
+          'Badan Beruniform',
+          'Status Bantuan',
+          'Kesihatan / Alahan',
+          'Catatan Surat Amaran',
+          'Catatan Sulit',
+        ];
+        const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+        const rows = records.map((r) => [
+          r.fullName,
+          maskPrivacy ? maskIc(r.icNumber) : r.icNumber,
+          r.className,
+          r.guardianName,
+          maskPrivacy ? maskPhone(r.guardianPhone) : r.guardianPhone,
+          maskPrivacy ? maskPhone(r.emergencyPhone) : r.emergencyPhone,
+          maskPrivacy ? 'DISULITKAN' : r.homeAddress,
+          r.sportsHouse,
+          r.sportsGame,
+          r.clubSociety,
+          r.uniformBody,
+          r.aidStatus,
+          r.medicalNotes,
+          maskPrivacy ? 'DISULITKAN' : r.warningNotes,
+          maskPrivacy ? 'DISULITKAN' : r.confidentialNotes,
+        ].map(escapeCsv).join(','));
+
+        downloadFile([headers.map(escapeCsv).join(','), ...rows].join('\n'), 'data-penting-murid.csv', 'text/csv;charset=utf-8;');
+        showStatus('Fail CSV berjaya dimuat turun (mengikut status Topeng Privasi semasa).', 'success');
+      });
+
+      const btnClearAll = document.getElementById('btnClearAll');
+      if (btnClearAll) {
+        btnClearAll.addEventListener('click', () => {
+          if (records.length === 0) return;
+          if (!pendingClearAll) {
+            pendingClearAll = true;
+            btnClearAll.textContent = 'Pasti Padam?';
+            showStatus('Klik "Pasti Padam?" sekali lagi untuk mengosongkan semua rekod setempat.', 'warning');
+            return;
+          }
+          records = [];
+          pendingClearAll = false;
+          pendingDeleteId = null;
+          btnClearAll.textContent = 'Padam Semua';
+          saveRecords();
+          resetForm();
+          renderRecords();
+          showStatus('Semua rekod murid telah dipadam dari peranti ini.', 'warning');
+        });
+      }
+
+      // Inisialisasi dengan perlindungan ralat supaya event listener tidak terputus
+      try {
+        loadPin();
+        loadRecords();
+
+        const hashRoute = (window.location.hash || '').replace('#', '').toLowerCase();
+        const validTabs = ['dashboard', 'form', 'directory', 'monitoring', 'teacher', 'settings'];
+        if (validTabs.includes(hashRoute)) {
+          setActiveTab(hashRoute);
+        } else {
+          setActiveTab('dashboard');
+        }
+        renderRecords();
+      } catch (err) {
+        showStatus('Ralat inisialisasi sistem: ' + (err && err.message ? err.message : 'tidak diketahui'), 'error');
+      }
+    })();
+  </script>
+</body>
+</html>
